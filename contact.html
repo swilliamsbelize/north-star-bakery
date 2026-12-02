@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Pre-order baked goods or ask a question. Location and hours for North Star Bakery.">
+  <link rel="icon" href="bakery-logo_c.png" type="image/png">
+  <link rel="stylesheet" href="styles.css">
+  <title>Contact and Pre-Orders | North Star Bakery</title>
+</head>
+<body>
+  <header>
+    <a class="logo" href="index.html"><img src="bakery-logo_c.png" alt="North Star Bakery home" width="160" height="137"></a>
+    <nav aria-label="Primary">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="contact.html" aria-current="page">Contact and Pre-Orders</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <div class="page-intro">
+      <h1>Contact and Pre-Orders</h1>
+      <p>Send a pre-order or a question, and we will reply within one business day.</p>
+    </div>
+
+    <div class="split">
+    <section class="card form-card">
+      <h2>Pre-Order and Inquiry Form</h2>
+      <form action="#" method="post">
+        <p>Fields marked with an asterisk (*) are required.</p>
+        <fieldset>
+          <legend>Your Information</legend>
+          <p>
+            <label for="name">Full name *</label>
+            <input type="text" id="name" name="name" autocomplete="name" minlength="2" maxlength="60" pattern="[\p{L} .'\-]+" title="Letters, spaces, apostrophes, and hyphens only" required>
+          </p>
+          <p>
+            <label for="email">Email address *</label>
+            <input type="email" id="email" name="email" autocomplete="email" required>
+          </p>
+        </fieldset>
+
+        <fieldset>
+          <legend>Your Request</legend>
+          <fieldset>
+            <legend>Request type *</legend>
+            <p>
+              <input type="radio" id="preorder" name="request-type" value="pre-order" required>
+              <label for="preorder">Pre-order</label>
+            </p>
+            <p>
+              <input type="radio" id="question" name="request-type" value="general-question">
+              <label for="question">General question</label>
+            </p>
+          </fieldset>
+          <p>
+            <label for="pickup-date">Pickup date (for pre-orders)</label>
+            <input type="date" id="pickup-date" name="pickup-date">
+          </p>
+          <p>
+            <label for="items">Item details or your question *</label>
+            <textarea id="items" name="items" rows="4" minlength="5" maxlength="500" placeholder="Example: 2 country sourdough loaves, 1 dozen croissants, or your question" required></textarea>
+          </p>
+          <p>
+            <label for="allergies">Allergy notes (if applicable)</label>
+            <textarea id="allergies" name="allergies" rows="3" maxlength="300"></textarea>
+          </p>
+        </fieldset>
+        <p><button type="submit">Send Request</button></p>
+      </form>
+    </section>
+
+    <div class="info">
+    <section class="card">
+      <h2>Location</h2>
+      <address>
+        North Star Bakery<br>
+        214 Maple Street<br>
+        Northfield
+      </address>
+      <p>Street parking is available on Maple Street, and the Northfield Station bus stop is one block away.</p>
+    </section>
+
+    <section class="card">
+      <h2>Hours of Operation</h2>
+      <ul>
+        <li>Monday: Closed</li>
+        <li>Tuesday to Sunday: 7:00 a.m. to 3:00 p.m.</li>
+      </ul>
+      <p>Pre-orders are ready for pickup after 8:00 a.m.</p>
+    </section>
+    </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>North Star Bakery, 214 Maple Street, Northfield</p>
+    <p>Open Tuesday to Sunday, 7:00 a.m. to 3:00 p.m.</p>
+    <p><small>&copy; 2026 North Star Bakery. All rights reserved.</small></p>
+  </footer>
+</body>
+</html>
