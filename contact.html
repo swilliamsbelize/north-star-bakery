@@ -6,6 +6,7 @@
   <meta name="description" content="Pre-order baked goods or ask a question. Location and hours for North Star Bakery.">
   <link rel="icon" href="bakery-logo_c.png" type="image/png">
   <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
   <title>Contact and Pre-Orders | North Star Bakery</title>
 </head>
 <body>
@@ -30,17 +31,21 @@
     <div class="split">
     <section class="card form-card">
       <h2>Pre-Order and Inquiry Form</h2>
-      <form action="#" method="post">
+      <form id="order-form" action="#" method="post" novalidate>
+        <p id="form-message" class="form-message" role="status" aria-live="polite" tabindex="-1" hidden></p>
+        <p id="prefill-note" class="prefill-note" hidden></p>
         <p>Fields marked with an asterisk (*) are required.</p>
         <fieldset>
           <legend>Your Information</legend>
           <p>
             <label for="name">Full name *</label>
-            <input type="text" id="name" name="name" autocomplete="name" minlength="2" maxlength="60" pattern="[\p{L} .'\-]+" title="Letters, spaces, apostrophes, and hyphens only" required>
+            <input type="text" id="name" name="name" autocomplete="name" minlength="2" maxlength="60" pattern="[\p{L} .'\-]+" title="Letters, spaces, apostrophes, and hyphens only" aria-describedby="name-error" required>
+            <span class="error" id="name-error"></span>
           </p>
           <p>
             <label for="email">Email address *</label>
-            <input type="email" id="email" name="email" autocomplete="email" required>
+            <input type="email" id="email" name="email" autocomplete="email" aria-describedby="email-error" required>
+            <span class="error" id="email-error"></span>
           </p>
         </fieldset>
 
@@ -56,14 +61,17 @@
               <input type="radio" id="question" name="request-type" value="general-question">
               <label for="question">General question</label>
             </p>
+            <span class="error" id="request-type-error"></span>
           </fieldset>
           <p>
-            <label for="pickup-date">Pickup date (for pre-orders)</label>
-            <input type="date" id="pickup-date" name="pickup-date">
+            <label for="pickup-date">Pickup date (required for pre-orders)</label>
+            <input type="date" id="pickup-date" name="pickup-date" aria-describedby="pickup-date-error">
+            <span class="error" id="pickup-date-error"></span>
           </p>
           <p>
             <label for="items">Item details or your question *</label>
-            <textarea id="items" name="items" rows="4" minlength="5" maxlength="500" placeholder="Example: 2 country sourdough loaves, 1 dozen croissants, or your question" required></textarea>
+            <textarea id="items" name="items" rows="4" minlength="5" maxlength="500" placeholder="Example: 2 country sourdough loaves, 1 dozen croissants, or your question" aria-describedby="items-error" required></textarea>
+            <span class="error" id="items-error"></span>
           </p>
           <p>
             <label for="allergies">Allergy notes (if applicable)</label>

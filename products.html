@@ -6,6 +6,7 @@
   <meta name="description" content="Breads, pastries, and cakes from North Star Bakery, with price ranges.">
   <link rel="icon" href="bakery-logo_c.png" type="image/png">
   <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
   <title>Products | North Star Bakery</title>
 </head>
 <body>
@@ -27,8 +28,30 @@
       <p>Everything is baked in small batches each morning. Prices are ranges, and orders are paid at pickup. No online checkout is needed.</p>
     </div>
 
+    <section class="card filter-bar" aria-labelledby="filter-heading">
+      <h2 id="filter-heading">Browse by Category</h2>
+      <div class="filter-buttons">
+        <button type="button" class="filter-button" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" class="filter-button" data-filter="breads" aria-pressed="false">Breads</button>
+        <button type="button" class="filter-button" data-filter="pastries" aria-pressed="false">Pastries</button>
+        <button type="button" class="filter-button" data-filter="cakes" aria-pressed="false">Cakes</button>
+      </div>
+    </section>
+
+    <div class="split products-layout">
+    <aside class="card order-panel" aria-labelledby="order-heading">
+      <h2 id="order-heading" tabindex="-1">My Pre-Order List</h2>
+      <p id="order-status" class="order-status" aria-live="polite">Your list is empty. Tap "Add" next to any item to start.</p>
+      <ul id="order-items" class="order-items"></ul>
+      <p id="order-total" class="order-total" hidden></p>
+      <div class="order-actions" id="order-actions" hidden>
+        <a class="button" href="contact.html">Send This List as a Pre-Order</a>
+        <button type="button" id="clear-list" class="button-secondary">Clear List</button>
+      </div>
+    </aside>
+
     <div class="cards">
-    <section class="card card-wide">
+    <section class="card card-wide" data-category="breads">
       <h2>Breads</h2>
       <div class="card-media">
         <img src="bakery-bread_c.png" alt="Crusty, flour-dusted sourdough loaves lined up behind the glass of a bakery display case" width="400" height="400">
@@ -37,32 +60,63 @@
           <figcaption>Our Signature Loaf: a stone-baked dark sourdough, shaped by hand and finished with a dusting of flour.</figcaption>
         </figure>
       </div>
-      <ul>
-        <li><strong>Country Sourdough:</strong> a 24-hour ferment with a crisp crust and open crumb. $7 to $9</li>
-        <li><strong>Whole Wheat Sandwich Loaf:</strong> soft and hearty for school lunches. $6 to $8</li>
-        <li><strong>Signature Loaf:</strong> our stone-baked dark sourdough. $9 to $11</li>
-        <li><strong>Seeded Rye:</strong> dense and nutty, made with caraway and sunflower seeds. $8 to $10</li>
+      <ul class="product-list">
+        <li class="product" data-id="country-sourdough">
+          <span><strong>Country Sourdough:</strong> a 24-hour ferment with a crisp crust and open crumb. $7 to $9</span>
+          <button type="button" class="add-button" data-id="country-sourdough" aria-label="Add Country Sourdough to my pre-order list">Add</button>
+        </li>
+        <li class="product" data-id="wheat-loaf">
+          <span><strong>Whole Wheat Sandwich Loaf:</strong> soft and hearty for school lunches. $6 to $8</span>
+          <button type="button" class="add-button" data-id="wheat-loaf" aria-label="Add Whole Wheat Sandwich Loaf to my pre-order list">Add</button>
+        </li>
+        <li class="product" data-id="signature-loaf">
+          <span><strong>Signature Loaf:</strong> our stone-baked dark sourdough. $9 to $11</span>
+          <button type="button" class="add-button" data-id="signature-loaf" aria-label="Add Signature Loaf to my pre-order list">Add</button>
+        </li>
+        <li class="product" data-id="seeded-rye">
+          <span><strong>Seeded Rye:</strong> dense and nutty, made with caraway and sunflower seeds. $8 to $10</span>
+          <button type="button" class="add-button" data-id="seeded-rye" aria-label="Add Seeded Rye to my pre-order list">Add</button>
+        </li>
       </ul>
     </section>
 
-    <section class="card">
+    <section class="card" data-category="pastries">
       <h2>Pastries</h2>
-      <ul>
-        <li><strong>Butter Croissants:</strong> flaky layers made over three days. $3 to $4</li>
-        <li><strong>Seasonal Fruit Danishes:</strong> topped with local fruit. $4 to $5</li>
-        <li><strong>Cinnamon Rolls:</strong> soft swirls with vanilla glaze. $4 to $5</li>
+      <ul class="product-list">
+        <li class="product" data-id="croissant">
+          <span><strong>Butter Croissants:</strong> flaky layers made over three days. $3 to $4</span>
+          <button type="button" class="add-button" data-id="croissant" aria-label="Add Butter Croissant to my pre-order list">Add</button>
+        </li>
+        <li class="product" data-id="danish">
+          <span><strong>Seasonal Fruit Danishes:</strong> topped with local fruit. $4 to $5</span>
+          <button type="button" class="add-button" data-id="danish" aria-label="Add Seasonal Fruit Danish to my pre-order list">Add</button>
+        </li>
+        <li class="product" data-id="cinnamon-roll">
+          <span><strong>Cinnamon Rolls:</strong> soft swirls with vanilla glaze. $4 to $5</span>
+          <button type="button" class="add-button" data-id="cinnamon-roll" aria-label="Add Cinnamon Roll to my pre-order list">Add</button>
+        </li>
       </ul>
     </section>
 
-    <section class="card">
+    <section class="card" data-category="cakes">
       <h2>Cakes and Event Platters</h2>
-      <ul>
-        <li><strong>Everyday Cakes:</strong> chocolate, vanilla, and carrot, in 6- or 8-inch rounds. $25 to $40</li>
-        <li><strong>Celebration Cakes:</strong> custom designs for birthdays and weddings. $45 to $150</li>
-        <li><strong>Event Platters:</strong> pastry and cookie trays for meetings and parties. $35 to $90</li>
+      <ul class="product-list">
+        <li class="product" data-id="everyday-cake">
+          <span><strong>Everyday Cakes:</strong> chocolate, vanilla, and carrot, in 6- or 8-inch rounds. $25 to $40</span>
+          <button type="button" class="add-button" data-id="everyday-cake" aria-label="Add Everyday Cake to my pre-order list">Add</button>
+        </li>
+        <li class="product" data-id="celebration-cake">
+          <span><strong>Celebration Cakes:</strong> custom designs for birthdays and weddings. $45 to $150</span>
+          <button type="button" class="add-button" data-id="celebration-cake" aria-label="Add Celebration Cake to my pre-order list">Add</button>
+        </li>
+        <li class="product" data-id="event-platter">
+          <span><strong>Event Platters:</strong> pastry and cookie trays for meetings and parties. $35 to $90</span>
+          <button type="button" class="add-button" data-id="event-platter" aria-label="Add Event Platter to my pre-order list">Add</button>
+        </li>
       </ul>
       <p>Custom cakes need 3 days' notice. <a href="contact.html">Request a pre-order</a>.</p>
     </section>
+    </div>
     </div>
   </main>
 

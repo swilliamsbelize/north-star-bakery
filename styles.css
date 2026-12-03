@@ -396,3 +396,184 @@ footer p {
     gap: 2rem;
   }
 }
+
+/* ---------- Touchstone 4: interactive pre-order list ---------- */
+
+.filter-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.filter-button,
+.button-secondary,
+.qty-button {
+  min-height: 2.75rem;
+  padding: 0.5rem 1rem;
+  border: 2px solid #5A3420;
+  border-radius: 6px;
+  background-color: #FFF8F0;
+  color: #5A3420;
+  font-family: Verdana, Geneva, sans-serif;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.filter-button[aria-pressed="true"] {
+  background-color: #5A3420;
+  color: #FFF8F0;
+}
+
+.filter-button:hover,
+.button-secondary:hover,
+.qty-button:hover {
+  background-color: #E2B46A;
+  color: #2B2522;
+}
+
+.filter-button:focus-visible,
+.button-secondary:focus-visible,
+.qty-button:focus-visible {
+  outline: 3px solid #2B2522;
+  outline-offset: 2px;
+}
+
+.product-list {
+  list-style: none;
+  padding: 0;
+}
+
+.product {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid #E2B46A;
+}
+
+.add-button {
+  flex-shrink: 0;
+  min-width: 5.5rem;
+  min-height: 2.75rem;
+  padding: 0.45rem 0.9rem;
+  font-size: 0.95rem;
+}
+
+.add-button.is-added {
+  background-color: #E2B46A;
+  color: #2B2522;
+}
+
+.card .product:last-child {
+  border-bottom: none;
+}
+
+p.product {
+  border-bottom: none;
+}
+
+.order-panel {
+  border-width: 3px;
+}
+
+.order-items {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1rem;
+}
+
+.order-items li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.4rem 0;
+  border-bottom: 1px solid #E2B46A;
+}
+
+.qty-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.qty-button {
+  min-width: 2.75rem;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  line-height: 1;
+}
+
+.qty {
+  min-width: 1.5rem;
+  text-align: center;
+  font-weight: bold;
+}
+
+.order-total {
+  font-weight: bold;
+  color: #5A3420;
+}
+
+.order-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* Validation feedback (kept to the 4-color palette) */
+.error {
+  display: block;
+  margin-top: 0.3rem;
+  color: #5A3420;
+  font-weight: bold;
+  font-size: 0.95rem;
+}
+
+.error:empty {
+  display: none;
+}
+
+.error::before {
+  content: "\26A0  ";
+}
+
+[aria-invalid="true"] {
+  border-width: 3px;
+  border-color: #2B2522;
+  background-color: #FFF8F0;
+  box-shadow: 0 0 0 3px #E2B46A;
+}
+
+.form-message,
+.prefill-note {
+  padding: 0.75rem 1rem;
+  border-left: 6px solid #E2B46A;
+  background-color: #FFF8F0;
+  font-weight: bold;
+}
+
+.form-message:focus {
+  outline: 3px solid #2B2522;
+}
+
+@media (min-width: 1024px) {
+  .products-layout > .cards {
+    flex: 2;
+    order: 1;
+  }
+
+  .products-layout > .order-panel {
+    flex: 1;
+    order: 2;
+    position: sticky;
+    top: 1rem;
+  }
+}
